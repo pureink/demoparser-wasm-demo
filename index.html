@@ -1,31 +1,71 @@
 <!DOCTYPE html>
+<html lang="zh-CN">
 
 <head>
-
   <meta content="text/html;charset=utf-8" http-equiv="Content-Type" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CS2 高光时刻解析器</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" sizes="any" type="image/svg+xml" href="/images/favicon.svg">
 </head>
 
 <body>
-  <div id=wrapper>
-    <h1>Prints player_death events to the console</h1>
+  <div id="app">
+    <header>
+      <h1>CS2 高光时刻解析器</h1>
+      <p class="subtitle">上传 Demo 文件，自动检测三杀、四杀、五杀等精彩时刻</p>
+    </header>
 
+    <main>
+      <div class="upload-section">
+        <label for="file_picker" class="upload-label">
+          <div class="upload-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17,8 12,3 7,8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <span class="upload-text">点击或拖拽上传 CS2 Demo 文件</span>
+          <span class="upload-hint">支持 .dem 格式文件</span>
+        </label>
+        <input type="file" id="file_picker" name="file_picker" accept=".dem" hidden>
+      </div>
 
-    <p>
-      <label for="file_picker">Choose a CS2 demo:</label>
-      <input type="file" id="file_picker" name="file_picker">
-    </p>
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>正在解析 Demo 文件...</p>
+      </div>
 
+      <div id="results" class="results hidden">
+        <div id="match-info" class="match-info"></div>
+        
+        <div class="stats-summary" id="stats-summary"></div>
+
+        <div class="highlights-container">
+          <h2>高光时刻</h2>
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">全部</button>
+            <button class="filter-btn" data-filter="3">三杀</button>
+            <button class="filter-btn" data-filter="4">四杀</button>
+            <button class="filter-btn" data-filter="5">五杀 (ACE)</button>
+          </div>
+          <div id="highlights-list" class="highlights-list"></div>
+        </div>
+      </div>
+
+      <div id="no-highlights" class="no-highlights hidden">
+        <p>未检测到高光时刻（三杀及以上）</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>基于 demoparser2-wasm 构建</p>
+    </footer>
   </div>
 
-  <!-- Here, we have to load the generated JS file directly in the document -->
-  <script src='./pkg/demoparser2.js'>
-  </script>
-  <!-- Note that there is NO `type="module"` in the script tag -->
+  <script src='./pkg/demoparser2.js'></script>
   <script src="./index.js"></script>
-
 </body>
 
 </html>
